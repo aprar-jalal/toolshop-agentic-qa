@@ -6,7 +6,9 @@ export default defineConfig({
   fullyParallel: true,                            // tests are independent, so they can run in any order/shard
   forbidOnly: !!process.env.CI,                   // fail CI if someone left test.only in the code
   retries: process.env.CI ? 1 : 0,                // retry once in CI to spot flaky tests
-  reporter: process.env.CI ? 'blob' : 'html',     // CI: mergeable pieces for 2 shards; laptop: HTML report
+  reporter: process.env.CI
+  ? [['blob'], ['./json-logger.ts']]   // CI: mergeable shards + JSON log
+  : [['html'], ['./json-logger.ts']],  // laptop: HTML report + JSON log    // CI: mergeable pieces for 2 shards; laptop: HTML report
   use: {
     baseURL: process.env.BASE_URL || 'https://practicesoftwaretesting.com',   // from the secret in CI
     testIdAttribute: 'data-test',                 // Toolshop uses data-test="..."
